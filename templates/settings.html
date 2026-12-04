@@ -1,0 +1,91 @@
+
+{% extends "base.html" %}
+
+{% block title %}Settings{% endblock %}
+{% block page_heading %}Settings{% endblock %}
+
+{% block content %}
+
+<div class="welcome-section">
+    <div>
+        <h1>Application Settings</h1>
+        <p>Manage your monitoring and application preferences.</p>
+    </div>
+</div>
+
+<div class="panel">
+    <h3>Monitoring Preferences</h3>
+
+    <form id="monitorSettings">
+        <label for="refreshInterval">Dashboard Refresh Interval</label>
+        <select id="refreshInterval">
+            <option value="5">5 seconds</option>
+            <option value="10" selected>10 seconds</option>
+            <option value="30">30 seconds</option>
+            <option value="60">60 seconds</option>
+        </select>
+
+        <br><br>
+
+        <label>
+            <input type="checkbox" id="enableAlerts" checked>
+            Enable security alerts
+        </label>
+
+        <br><br>
+
+        <label>
+            <input type="checkbox" id="enableNetworkMonitoring" checked>
+            Enable network monitoring
+        </label>
+
+        <br><br>
+
+        <button type="submit" class="primary-btn">Save Preferences</button>
+    </form>
+
+    <p id="settingsStatus" class="empty"></p>
+</div>
+
+<div class="panel">
+    <h3>AI Assistant Configuration</h3>
+
+    <p class="section-description">
+        AI provider and API keys should be configured on the server
+        using environment variables.
+    </p>
+
+    <div class="info-box">
+        <p>AI Service Status</p>
+        <h3 id="aiServiceStatus">Checking configuration...</h3>
+    </div>
+</div>
+
+<div class="panel">
+    <h3>Threat Intelligence Configuration</h3>
+
+    <div class="info-box">
+        <p>IP Reputation Provider</p>
+        <h3 id="ipProviderStatus">Not checked</h3>
+    </div>
+
+    <p class="section-description">
+        Configure provider API keys in your server-side .env file.
+        Never enter secret API keys into browser-side JavaScript.
+    </p>
+</div>
+
+<div class="panel">
+    <h3>System Information</h3>
+    <div class="system-info-grid">
+        <div><small>Application</small><strong>CyberGuard</strong></div>
+        <div><small>Platform</small><strong>Flask</strong></div>
+        <div><small>Database</small><strong>MySQL</strong></div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/settings.js') }}"></script>
+{% endblock %}

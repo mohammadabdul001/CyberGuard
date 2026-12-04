@@ -1,0 +1,110 @@
+
+{% extends "base.html" %}
+
+{% block title %}Threat Detection{% endblock %}
+{% block page_heading %}Threat Detection{% endblock %}
+
+{% block content %}
+
+<div class="welcome-section">
+    <div>
+        <h1>Threat Detection Center</h1>
+        <p>Identify and investigate suspicious system activities.</p>
+    </div>
+    <button class="primary-btn" id="scanThreats">Run Threat Scan</button>
+</div>
+
+<div class="dashboard-grid">
+    <div class="stat-card">
+        <p>Total Threats</p>
+        <h2 id="threatTotal">0</h2>
+    </div>
+    <div class="stat-card">
+        <p>Critical Threats</p>
+        <h2 class="red" id="criticalThreats">0</h2>
+    </div>
+    <div class="stat-card">
+        <p>High Risk</p>
+        <h2 class="orange" id="highThreats">0</h2>
+    </div>
+    <div class="stat-card">
+        <p>Resolved</p>
+        <h2 class="green" id="resolvedThreats">0</h2>
+    </div>
+</div>
+
+<div class="panel">
+    <h3>Threat Severity Chart</h3>
+    <p id="chartFilterLabel">Showing all threat severities</p>
+    <div style="max-width: 650px; height: 300px; margin: auto;">
+        <canvas id="threatSeverityChart"></canvas>
+    </div>
+</div>
+
+
+
+
+<div class="panel">
+    <div class="panel-heading">
+        <h3>File Integrity Monitoring</h3>
+        <button class="secondary-btn" id="createFileBaseline" type="button">
+            Create Approved Baseline
+        </button>
+    </div>
+    <p>
+        Monitor selected important files using SHA-256 hashes. Create a baseline
+        only after confirming the files are in a trusted state.
+    </p>
+    <p id="fileIntegrityStatus" role="status" aria-live="polite">
+        Checking file integrity configuration...
+    </p>
+</div>
+
+<div class="panel">
+    <div class="panel-heading">
+        <h3>Detected Threats</h3>
+        <select id="threatFilter">
+            <option value="all">All Threats</option>
+            <option value="Critical">Critical</option>
+            <option value="High">High</option>
+            <option value="Medium">Medium</option>
+            <option value="Low">Low</option>
+        </select>
+    </div>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Threat</th>
+                    <th>Category</th>
+                    <th>Source</th>
+                    <th>Severity</th>
+                    <th>Detected At</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="threatTable">
+                <tr><td colspan="7">No threat data available.</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="panel">
+    <h3>Threat Investigation</h3>
+    <p id="threatDetails" class="empty">
+        Select a threat to view its details.
+    </p>
+    <button class="primary-btn" id="askAIThreat" disabled>
+        Ask AI to Explain
+    </button>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="{{ url_for('static', filename='js/threats.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,94 @@
+
+{% extends "base.html" %}
+
+{% block title %}AI Security Assistant{% endblock %}
+{% block page_heading %}AI Security Assistant{% endblock %}
+
+{% block content %}
+
+<div class="welcome-section">
+    <div>
+        <h1>🤖 AI Security Assistant</h1>
+        <p>Your personal cybersecurity troubleshooting assistant.</p>
+    </div>
+    <button class="secondary-btn" id="clearChat">Clear Chat</button>
+</div>
+
+<div class="content-grid">
+
+    <div class="panel">
+        <div class="panel-heading">
+            <h3>AI Security Chat</h3>
+            <span>AI-powered guidance</span>
+        </div>
+
+        <div id="chatMessages" class="chat-messages">
+            <div class="message ai-message">
+                Hello! I am your AI Security Assistant.
+
+                I can help explain security alerts, firewall problems,
+                suspicious connections, vulnerable packages, and
+                guide you through safe troubleshooting steps.
+
+                What would you like help with?
+            </div>
+        </div>
+
+        <form id="chatForm">
+            <div class="form-row">
+                <input type="text" id="chatInput"
+                       placeholder="Ask a cybersecurity question..." required>
+                <button type="submit" class="primary-btn">Send</button>
+            </div>
+        </form>
+        <p id="chatStatus" class="empty"></p>
+    </div>
+
+    <div class="panel">
+        <h3>Suggested Questions</h3>
+
+        <div class="suggestion-list">
+            <button class="secondary-btn suggestion"
+                data-question="Why is my firewall disabled?">
+                🧱 Why is my firewall disabled?
+            </button>
+
+            <button class="secondary-btn suggestion"
+                data-question="How can I fix vulnerable Python packages?">
+                🛡 How do I fix vulnerable packages?
+            </button>
+
+            <button class="secondary-btn suggestion"
+                data-question="How can I identify suspicious connections?">
+                🌐 How do I identify suspicious connections?
+            </button>
+
+            <button class="secondary-btn suggestion"
+                data-question="How can I secure my computer?">
+                🔐 How can I secure my computer?
+            </button>
+
+            <button class="secondary-btn suggestion"
+                data-question="Explain my latest security scan.">
+                📊 Explain my latest security scan.
+            </button>
+        </div>
+
+        <br>
+        <h3>Assistant Capabilities</h3>
+        <ul class="capability-list">
+            <li>Explain security alerts</li>
+            <li>Provide vulnerability remediation guidance</li>
+            <li>Explain network risks</li>
+            <li>Recommend firewall improvements</li>
+            <li>Guide incident investigations</li>
+        </ul>
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/ai_assistant.js') }}"></script>
+{% endblock %}

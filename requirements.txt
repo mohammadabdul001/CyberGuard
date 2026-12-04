@@ -1,0 +1,13 @@
+Flask
+Flask-SQLAlchemy
+Flask-Login
+Flask-WTF
+psutil
+python-dotenv
+reportlab
+requests
+werkzeug
+pymysql
+Flask-Bcrypt
+pip-audit
+bandit

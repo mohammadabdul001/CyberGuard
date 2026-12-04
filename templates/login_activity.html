@@ -1,0 +1,316 @@
+
+{% extends "base.html" %}
+
+{% block title %}Login Activity{% endblock %}
+{% block page_heading %}Login Activity{% endblock %}
+
+{% block content %}
+
+<div class="welcome-section">
+    <div>
+        <h1>Login Activity Monitoring</h1>
+        <p>Review successful and failed application login attempts.</p>
+    </div>
+    <button class="primary-btn" id="refreshLogins">Refresh Activity</button>
+</div>
+
+<div class="dashboard-grid">
+    <div class="stat-card"><p>Total Logins</p><h2 id="loginTotal">0</h2></div>
+    <div class="stat-card"><p>Successful</p><h2 class="green" id="loginSuccess">0</h2></div>
+    <div class="stat-card"><p>Failed</p><h2 class="red" id="loginFailed">0</h2></div>
+    <div class="stat-card"><p>Suspicious Attempts</p><h2 class="orange" id="loginSuspicious">0</h2></div>
+</div>
+
+<div class="panel">
+    <div class="panel-heading">
+        <h3>Login History</h3>
+        <select id="loginFilter">
+            <option value="all">All Attempts</option>
+            <option value="success">Successful</option>
+            <option value="failed">Failed</option>
+        </select>
+    </div>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Username</th>
+                    <th>IP Address</th>
+                    <th>Login Time</th>
+                    <th>Status</th>
+                    <th>Risk Indicator</th>
+                </tr>
+            </thead>
+            <tbody id="loginTable">
+                <tr><td colspan="5">No login records available.</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="panel">
+    <h3>Login Security Recommendations</h3>
+    <div id="loginAdvice" class="empty">
+        Login monitoring recommendations will appear here.
+    </div>
+</div>
+
+
+<section class="windows-permission-guide">
+    <div class="guide-header">
+        <div class="guide-icon">🛡️</div>
+        <div>
+            <h2>Windows Security Log Access Guide</h2>
+            <p>CyberGuard cannot currently read the Windows Security Event Log.
+                Follow these steps to grant your Windows account access.</p>
+        </div>
+    </div>
+
+    <div class="guide-warning">
+        <strong>⚠ Permission Required</strong>
+        <p>Administrator approval may be required to grant access to the
+        Windows Security Event Log.</p>
+    </div>
+
+    <div class="guide-step">
+        <span class="step-number">1</span>
+        <div class="step-content">
+            <h3>Open PowerShell as Administrator</h3>
+            <ul>
+                <li>Open the Windows Start menu.</li>
+                <li>Search for <strong>PowerShell</strong>.</li>
+                <li>Right-click Windows PowerShell.</li>
+                <li>Select <strong>Run as administrator</strong>.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="guide-step">
+        <span class="step-number">2</span>
+        <div class="step-content">
+            <h3>Run this command</h3>
+            <p>Add your Windows account to the Event Log Readers group:</p>
+            <div class="command-box">
+                <code>net localgroup "Event Log Readers" "$env:USERNAME" /add</code>
+                <button type="button" class="copy-command"
+                    onclick="copyGuideCommand(this)">Copy</button>
+            </div>
+            <p class="guide-note">
+                This command must be run in PowerShell as Administrator.
+                Your Windows administrator must approve this change.
+            </p>
+        </div>
+    </div>
+
+    <div class="guide-step">
+        <span class="step-number">3</span>
+        <div class="step-content">
+            <h3>Sign out and sign back in</h3>
+            <p>Sign out of your Windows account and sign back in.
+                This refreshes your Windows group membership.</p>
+        </div>
+    </div>
+
+    <div class="guide-step">
+        <span class="step-number">4</span>
+        <div class="step-content">
+            <h3>Test Security Log access</h3>
+            <p>Open PowerShell and run this command:</p>
+            <div class="command-box">
+                <code>Get-WinEvent -LogName Security -MaxEvents 5 |
+Select-Object TimeCreated, Id, ProviderName</code>
+                <button type="button" class="copy-command"
+                    onclick="copyGuideCommand(this)">Copy</button>
+            </div>
+            <p class="guide-note">
+                If event records appear, PowerShell can read the Security log.
+                If you receive an access denied error, contact your Windows administrator.
+            </p>
+        </div>
+    </div>
+
+    <div class="guide-step">
+        <span class="step-number">5</span>
+        <div class="step-content">
+            <h3>Return to CyberGuard</h3>
+            <p>Refresh the Login Activity Monitor and try loading the
+                Windows login history again.</p>
+        </div>
+    </div>
+
+    <div class="guide-footer">
+        <strong>Important Security Notice</strong>
+        <p>If access is still denied, your Windows Security log may require
+        additional administrator-approved permissions. Do not change its
+        security settings or disable Windows auditing.</p>
+    </div>
+</section>
+
+<style>
+.windows-permission-guide {
+    margin: 30px 0;
+    padding: 25px;
+    background: var(--card-bg, #ffffff);
+    color: var(--text-color, #222);
+    border: 1px solid var(--border-color, #ddd);
+    border-radius: 14px;
+    font-family: Arial, sans-serif;
+}
+
+.guide-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.guide-icon {
+    font-size: 32px;
+}
+
+.guide-header h2 {
+    margin: 0 0 8px;
+    font-size: 21px;
+}
+
+.guide-header p,
+.guide-step p,
+.guide-footer p {
+    line-height: 1.6;
+    margin: 5px 0;
+}
+
+.guide-warning {
+    background: #fff4df;
+    color: #805000;
+    border-left: 4px solid #e6a23c;
+    padding: 14px;
+    border-radius: 7px;
+    margin-bottom: 24px;
+}
+
+.guide-warning p {
+    margin: 6px 0 0;
+}
+
+.guide-step {
+    display: flex;
+    gap: 15px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--border-color, #ddd);
+}
+
+.step-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #2563eb;
+    color: white;
+    font-weight: bold;
+}
+
+.step-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.step-content h3 {
+    margin: 3px 0 10px;
+    font-size: 16px;
+}
+
+.step-content ul {
+    padding-left: 20px;
+    line-height: 1.9;
+}
+
+.command-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    justify-content: space-between;
+    background: #171923;
+    color: #e5e7eb;
+    padding: 13px;
+    border-radius: 8px;
+    margin-top: 10px;
+}
+
+.command-box code {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-size: 13px;
+    flex: 1;
+}
+
+.copy-command {
+    flex-shrink: 0;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 5px;
+    background: #2563eb;
+    color: white;
+    cursor: pointer;
+}
+
+.copy-command:hover {
+    background: #1d4ed8;
+}
+
+.guide-note {
+    font-size: 13px;
+    color: var(--secondary-text, #777);
+}
+
+.guide-footer {
+    margin-top: 22px;
+    padding: 15px;
+    border-radius: 8px;
+    background: var(--warning-bg, #fff4df);
+    color: var(--warning-text, #805000);
+}
+
+@media (max-width: 600px) {
+    .windows-permission-guide {
+        padding: 16px;
+    }
+
+    .guide-header h2 {
+        font-size: 18px;
+    }
+
+    .command-box {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+</style>
+
+<script>
+function copyGuideCommand(button) {
+    const command = button.parentElement.querySelector("code").textContent;
+
+    navigator.clipboard.writeText(command).then(() => {
+        const originalText = button.textContent;
+        button.textContent = "Copied!";
+
+        setTimeout(() => {
+            button.textContent = originalText;
+        }, 1500);
+    }).catch(() => {
+        alert("Unable to copy. Please select and copy the command manually.");
+    });
+}
+</script>
+
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/login_activity.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,271 @@
+/* Light Theme - CyberGuard Light */
+/* Overrides default dark theme variables */
+
+:root.theme-light {
+    --sidebar-bg: #ffffff;
+    --sidebar-text: #1e293b;
+    --sidebar-hover: #f1f5f9;
+    --sidebar-active: #e2e8f0;
+    --main-bg: #f8fafc;
+    --card-bg: #ffffff;
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --border-color: #e2e8f0;
+    --accent-blue: #2563eb;
+    --accent-blue-hover: #1d4ed8;
+    --danger-color: #dc2626;
+    --warning-color: #ea580c;
+    --success-color: #16a34a;
+    --info-color: #0891b2;
+}
+
+body.theme-light {
+    background: #f1f5f9 !important;
+    color: #0f172a !important;
+}
+
+body.theme-light .sidebar {
+    background: #ffffff !important;
+    color: #1e293b !important;
+    border-right: 1px solid #e2e8f0;
+}
+
+body.theme-light .sidebar h2,
+body.theme-light .sidebar p {
+    color: #1e293b !important;
+}
+
+body.theme-light .sidebar-menu a {
+    color: #475569 !important;
+}
+
+body.theme-light .sidebar-menu a:hover,
+body.theme-light .sidebar-menu a.active {
+    background: #f1f5f9 !important;
+    color: #2563eb !important;
+}
+
+body.theme-light .sidebar .online-dot {
+    background: #16a34a !important;
+}
+
+body.theme-light .main-content {
+    background: #f1f5f9 !important;
+}
+
+body.theme-light .panel,
+body.theme-light .stat-card,
+body.theme-light .table-container {
+    background: #ffffff !important;
+    border-color: #e2e8f0 !important;
+    color: #0f172a !important;
+}
+
+body.theme-light .panel-heading h3,
+body.theme-light .panel-heading span {
+    color: #0f172a !important;
+}
+
+body.theme-light .stat-card p,
+body.theme-light .stat-card small,
+body.theme-light .section-description,
+body.theme-light .empty {
+    color: #475569 !important;
+}
+
+body.theme-light table th {
+    background: #f8fafc !important;
+    color: #475569 !important;
+    border-bottom-color: #e2e8f0 !important;
+}
+
+body.theme-light table td {
+    border-bottom-color: #e2e8f0 !important;
+    color: #0f172a !important;
+}
+
+body.theme-light .welcome-section h1 {
+    color: #0f172a !important;
+}
+
+body.theme-light .welcome-section p {
+    color: #475569 !important;
+}
+
+body.theme-light .flash {
+    color: #0f172a !important;
+    background: #ffffff !important;
+    border-color: #e2e8f0 !important;
+}
+
+body.theme-light .ai-banner {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border: 1px solid #e2e8f0;
+}
+
+body.theme-light .ai-banner h2,
+body.theme-light .ai-banner p {
+    color: #0f172a !important;
+}
+
+body.theme-light .ai-button {
+    background: #2563eb !important;
+    color: #ffffff !important;
+}
+
+body.theme-light .chat-messages {
+    background: #f8fafc !important;
+    border-color: #e2e8f0 !important;
+}
+
+body.theme-light .message.ai-message {
+    background: #dbeafe !important;
+    color: #1e3a8a !important;
+}
+
+body.theme-light .message.user-message {
+    background: #dcfce7 !important;
+    color: #166534 !important;
+}
+
+body.theme-light .login-card {
+    background: #ffffff !important;
+    color: #0f172a !important;
+}
+
+body.theme-light .login-card h1,
+body.theme-light .login-card label {
+    color: #0f172a !important;
+}
+
+body.theme-light .login-card > p {
+    color: #475569 !important;
+}
+
+body.theme-light input,
+body.theme-light select,
+body.theme-light textarea {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border-color: #cbd5e1 !important;
+}
+
+body.theme-light .primary-btn {
+    background: #2563eb !important;
+    color: #ffffff !important;
+}
+
+body.theme-light .primary-btn:hover {
+    background: #1d4ed8 !important;
+}
+
+body.theme-light .secondary-btn {
+    background: #f1f5f9 !important;
+    color: #0f172a !important;
+    border: 1px solid #cbd5e1 !important;
+}
+
+body.theme-light .secondary-btn:hover {
+    background: #e2e8f0 !important;
+}
+
+body.theme-light .progress {
+    background: #e2e8f0 !important;
+}
+
+body.theme-light .system-info-grid small {
+    color: #475569 !important;
+}
+
+body.theme-light .system-info-grid strong {
+    color: #0f172a !important;
+}
+
+body.theme-light .info-box {
+    background: #f8fafc !important;
+    border: 1px solid #e2e8f0;
+}
+
+body.theme-light .suggestion {
+    background: #f8fafc !important;
+    color: #0f172a !important;
+    border: 1px solid #e2e8f0;
+}
+
+body.theme-light .suggestion:hover {
+    background: #e2e8f0 !important;
+}
+
+body.theme-light .capability-list {
+    color: #475569 !important;
+}
+
+body.theme-light .logout-btn {
+    background: #f1f5f9 !important;
+    color: #0f172a !important;
+    border: 1px solid #cbd5e1 !important;
+}
+
+body.theme-light .logout-btn:hover {
+    background: #e2e8f0 !important;
+}
+
+body.theme-light .scan-status {
+    background: #ffffff !important;
+    border-color: #e2e8f0 !important;
+    color: #475569 !important;
+}
+
+body.theme-light .capability-list li {
+    color: #0f172a !important;
+}
+
+body.theme-light .info-box h3,
+body.theme-light .info-box p {
+    color: #0f172a !important;
+}
+
+body.theme-light .panel-heading a {
+    color: #2563eb !important;
+}
+
+body.theme-light .red,
+body.theme-light .orange,
+body.theme-light .green,
+body.theme-light .blue {
+    color: #0f172a !important;
+}
+
+/* Override stat-card colored text classes in light theme */
+body.theme-light .stat-card h2.red,
+body.theme-light .stat-card h2.orange,
+body.theme-light .stat-card h2.green,
+body.theme-light .stat-card h2.blue {
+    color: #0f172a !important;
+}
+
+body.theme-light .network-stats small {
+    color: #475569 !important;
+}
+
+body.theme-light .network-stats h2 {
+    color: #0f172a !important;
+}
+
+body.theme-light .firewall-info p {
+    color: #475569 !important;
+}
+
+body.theme-light .firewall-info h2 {
+    color: #0f172a !important;
+}
+
+body.theme-light .resource-heading span,
+body.theme-light .resource-heading strong {
+    color: #0f172a !important;
+}
+
+body.theme-light .table-container th {
+    color: #475569 !important;
+}

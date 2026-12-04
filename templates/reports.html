@@ -1,0 +1,64 @@
+
+{% extends "base.html" %}
+
+{% block title %}Security Reports{% endblock %}
+{% block page_heading %}Security Reports{% endblock %}
+
+{% block content %}
+
+<div class="welcome-section">
+    <div>
+        <h1>Security Reports</h1>
+        <p>Generate and download security assessment reports.</p>
+    </div>
+</div>
+
+<div class="panel">
+    <h3>Generate Security Report</h3>
+    <p class="section-description">
+        Choose the information to include in your PDF report.
+    </p>
+
+    <form id="reportForm">
+        <div class="grid-2">
+            <label><input type="checkbox" name="sections" value="system" checked> System Information</label>
+            <label><input type="checkbox" name="sections" value="firewall" checked> Firewall Status</label>
+            <label><input type="checkbox" name="sections" value="network" checked> Network Summary</label>
+            <label><input type="checkbox" name="sections" value="threats" checked> Threat Detection</label>
+            <label><input type="checkbox" name="sections" value="processes" checked> Process Summary</label>
+            <label><input type="checkbox" name="sections" value="vulnerabilities" checked> Vulnerabilities</label>
+            <label><input type="checkbox" name="sections" value="alerts" checked> Security Alerts</label>
+            <label><input type="checkbox" name="sections" value="incidents" checked> Incident Summary</label>
+        </div>
+
+        <br>
+        <button type="submit" class="primary-btn">Generate PDF Report</button>
+    </form>
+
+    <p id="reportStatus" class="empty"></p>
+</div>
+
+<div class="panel">
+    <h3>Previous Reports</h3>
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Report Name</th>
+                    <th>Generated At</th>
+                    <th>Format</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="reportTable">
+                <tr><td colspan="4">No reports available.</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/reports.js') }}"></script>
+{% endblock %}

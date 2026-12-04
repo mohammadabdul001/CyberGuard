@@ -1,0 +1,423 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Account | CyberGuard</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #101b30;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 25px;
+        }
+
+        .register-container {
+            width: 100%;
+            max-width: 950px;
+            min-height: 580px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: white;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,.25);
+        }
+
+        /* Left section */
+
+        .left-panel {
+            background: linear-gradient(145deg, #172e54, #0d172b);
+            color: white;
+            padding: 55px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .brand {
+            font-size: 23px;
+            font-weight: bold;
+            margin-bottom: 45px;
+        }
+
+        .brand span {
+            color: #60a5fa;
+        }
+
+        .shield {
+            font-size: 65px;
+            margin-bottom: 25px;
+        }
+
+        .left-panel h1 {
+            font-size: 29px;
+            line-height: 1.4;
+            margin-bottom: 18px;
+        }
+
+        .left-panel p {
+            color: #bdcce2;
+            line-height: 1.8;
+            font-size: 14px;
+        }
+
+        .security-list {
+            margin-top: 30px;
+            list-style: none;
+        }
+
+        .security-list li {
+            margin-bottom: 16px;
+            font-size: 14px;
+            color: #d8e4f5;
+        }
+
+        /* Right section */
+
+        .right-panel {
+            padding: 55px 45px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .right-panel h2 {
+            font-size: 27px;
+            color: #172554;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #8490a2;
+            font-size: 13px;
+            margin-bottom: 28px;
+        }
+
+        .form-group {
+            margin-bottom: 19px;
+        }
+
+        label {
+            display: block;
+            color: #34445c;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 9px;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid #dce3ed;
+            border-radius: 8px;
+            font-size: 14px;
+            outline: none;
+            transition: .2s;
+        }
+
+        input:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37,99,235,.1);
+        }
+
+        .password-wrapper {
+            position: relative;
+        }
+
+        .password-wrapper input {
+            padding-right: 65px;
+        }
+
+        .show-password {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: none;
+            color: #2563eb;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .register-btn {
+            width: 100%;
+            padding: 14px;
+            background: #2563eb;
+            border: none;
+            color: white;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 8px;
+            transition: .2s;
+        }
+
+        .register-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 22px;
+            font-size: 13px;
+            color: #718096;
+        }
+
+        .login-link a {
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .message {
+            padding: 12px;
+            margin-bottom: 15px;
+            border-radius: 7px;
+            font-size: 13px;
+        }
+
+        .success {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .danger, .error {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .warning {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .footer-text {
+            text-align: center;
+            color: #a0aec0;
+            font-size: 11px;
+            margin-top: 30px;
+        }
+
+        @media(max-width: 750px) {
+            .register-container {
+                grid-template-columns: 1fr;
+                max-width: 480px;
+            }
+
+            .left-panel {
+                padding: 30px;
+            }
+
+            .brand {
+                margin-bottom: 20px;
+            }
+
+            .shield {
+                font-size: 40px;
+                margin-bottom: 10px;
+            }
+
+            .left-panel h1 {
+                font-size: 22px;
+            }
+
+            .security-list {
+                display: none;
+            }
+
+            .right-panel {
+                padding: 35px 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="register-container">
+
+    <!-- LEFT PANEL -->
+    <div class="left-panel">
+
+        <div class="brand">
+            🛡️ Cyber<span>Guard</span>
+        </div>
+
+        <div class="shield">🔐</div>
+
+        <h1>Protect Your Digital World</h1>
+
+        <p>
+            Create your account and access your personal
+            cybersecurity monitoring dashboard.
+            Monitor threats, inspect network activity
+            and improve your system security.
+        </p>
+
+        <ul class="security-list">
+            <li>✓ Real-time security monitoring</li>
+            <li>✓ Threat detection and alerts</li>
+            <li>✓ AI-powered security assistance</li>
+            <li>✓ Security reports and analysis</li>
+        </ul>
+
+    </div>
+
+    <!-- RIGHT PANEL -->
+    <div class="right-panel">
+
+        <h2>Create Account</h2>
+
+        <p class="subtitle">
+            Register to get started with CyberGuard.
+        </p>
+
+        <!-- FLASH MESSAGES -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="message {{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <!-- REGISTRATION FORM -->
+        <form method="POST"
+              action="{{ url_for('register') }}"
+              autocomplete="on">
+
+            <!-- CSRF TOKEN -->
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+            <div class="form-group">
+                <label for="username">Username</label>
+
+                <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    placeholder="Enter your username"
+                    autocomplete="username"
+                    required
+                    minlength="3"
+                    maxlength="50">
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Enter your email"
+                    autocomplete="email"
+                    required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+
+                <div class="password-wrapper">
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Create a strong password"
+                        autocomplete="new-password"
+                        required
+                        minlength="10">
+
+                    <button type="button"
+                            class="show-password"
+                            onclick="togglePassword('password', this)">
+                        Show
+                    </button>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="confirm_password">
+                    Confirm Password
+                </label>
+
+                <div class="password-wrapper">
+                    <input
+                        type="password"
+                        id="confirm_password"
+                        name="confirm_password"
+                        placeholder="Enter your password again"
+                        autocomplete="new-password"
+                        required>
+
+                    <button type="button"
+                            class="show-password"
+                            onclick="togglePassword('confirm_password', this)">
+                        Show
+                    </button>
+                </div>
+            </div>
+
+            <button type="submit" class="register-btn">
+                Create Account →
+            </button>
+
+        </form>
+
+        <div class="login-link">
+            Already have an account?
+            <a href="{{ url_for('login') }}">Sign In</a>
+        </div>
+
+        <div class="footer-text">
+            © 2026 CyberGuard | Secure Registration
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+    function togglePassword(inputId, button) {
+        const input = document.getElementById(inputId);
+
+        if (input.type === "password") {
+            input.type = "text";
+            button.textContent = "Hide";
+        } else {
+            input.type = "password";
+            button.textContent = "Show";
+        }
+    }
+
+    document.querySelector("form").addEventListener("submit", function(e) {
+        const password = document.getElementById("password").value;
+        const confirmPassword =
+            document.getElementById("confirm_password").value;
+
+        if (password !== confirmPassword) {
+            e.preventDefault();
+            alert("Passwords do not match!");
+        }
+    });
+</script>
+
+</body>
+</html>

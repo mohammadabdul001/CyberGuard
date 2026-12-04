@@ -1,0 +1,63 @@
+
+{% extends "base.html" %}
+
+{% block title %}Process Monitor{% endblock %}
+{% block page_heading %}Process Monitor{% endblock %}
+
+{% block content %}
+
+<div class="welcome-section">
+    <div>
+        <h1>Process Monitor</h1>
+        <p>Inspect running processes and their resource usage.</p>
+    </div>
+    <button class="primary-btn" id="refreshProcesses">Refresh Processes</button>
+</div>
+
+<div class="dashboard-grid">
+    <div class="stat-card"><p>Total Processes</p><h2 id="processTotal">0</h2></div>
+    <div class="stat-card"><p>High CPU Processes</p><h2 id="highCpu">0</h2></div>
+    <div class="stat-card"><p>High Memory Processes</p><h2 id="highMemory">0</h2></div>
+    <div class="stat-card"><p>Process Warnings</p><h2 id="processWarnings">0</h2></div>
+</div>
+
+<div class="panel">
+    <div class="panel-heading">
+        <h3>Running Processes</h3>
+        <input type="search" id="processSearch" placeholder="Search process..." style="max-width:220px;">
+    </div>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>PID</th>
+                    <th>Process Name</th>
+                    <th>CPU Usage</th>
+                    <th>Memory Usage</th>
+                    <th>Status</th>
+                    <th>Risk Assessment</th>
+                </tr>
+            </thead>
+            <tbody id="processTable">
+                <tr><td colspan="6">No process data available.</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="panel">
+    <h3>Process Investigation</h3>
+    <div id="processDetails" class="empty">
+        Select a process to investigate.
+    </div>
+    <button class="primary-btn" id="processAskAI" disabled>
+        Ask AI to Explain
+    </button>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/processes.js') }}"></script>
+{% endblock %}

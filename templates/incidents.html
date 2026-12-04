@@ -1,0 +1,98 @@
+
+{% extends "base.html" %}
+
+{% block title %}Incident Management{% endblock %}
+{% block page_heading %}Incident Management{% endblock %}
+
+{% block content %}
+
+<div class="welcome-section">
+    <div>
+        <h1>Security Incident Center</h1>
+        <p>Investigate, track, and resolve security incidents.</p>
+    </div>
+    <button class="primary-btn" id="newIncident">+ Create Incident</button>
+</div>
+
+<div class="dashboard-grid">
+    <div class="stat-card"><p>Total Incidents</p><h2 id="incidentTotal">0</h2></div>
+    <div class="stat-card"><p>Open</p><h2 class="red" id="incidentOpen">0</h2></div>
+    <div class="stat-card"><p>Investigating</p><h2 class="orange" id="incidentInvestigating">0</h2></div>
+    <div class="stat-card"><p>Resolved</p><h2 class="green" id="incidentResolved">0</h2></div>
+</div>
+
+<div class="panel" id="incidentFormPanel" hidden>
+    <h3>Create New Incident</h3>
+    <form id="incidentForm">
+        <label>Incident Title</label>
+        <input type="text" id="incidentTitle" required>
+
+        <br><br>
+        <label>Description</label>
+        <textarea id="incidentDescription" rows="4" required></textarea>
+
+        <br><br>
+        <label>Severity</label>
+        <select id="incidentSeverity">
+            <option>Low</option>
+            <option>Medium</option>
+            <option>High</option>
+            <option>Critical</option>
+        </select>
+
+        <br><br>
+        <button type="submit" class="primary-btn">Save Incident</button>
+        <button type="button" class="secondary-btn" id="cancelIncident">Cancel</button>
+    </form>
+</div>
+
+<div class="panel">
+    <h3>Incident Records</h3>
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Incident</th>
+                    <th>Severity</th>
+                    <th>Created</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="incidentTable">
+                <tr><td colspan="6">No incident records available.</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="panel">
+    <h3>Incident Investigation</h3>
+    <div id="incidentDetails" class="empty">
+        Select an incident to view its details.
+    </div>
+
+    <label for="incidentNotes">Investigation Notes</label>
+    <textarea id="incidentNotes" rows="4"
+              placeholder="Enter investigation notes..."></textarea>
+
+    <br><br>
+    <label for="incidentStatus">Update Status</label>
+    <select id="incidentStatus">
+        <option value="Open">Open</option>
+        <option value="Investigating">Investigating</option>
+        <option value="Resolved">Resolved</option>
+    </select>
+
+    <br><br>
+    <button class="primary-btn" id="saveIncidentUpdate" disabled>
+        Save Changes
+    </button>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/incidents.js') }}"></script>
+{% endblock %}

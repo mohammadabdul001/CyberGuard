@@ -1,0 +1,78 @@
+
+{% extends "base.html" %}
+
+{% block title %}IP Reputation Checker{% endblock %}
+{% block page_heading %}IP Reputation Checker{% endblock %}
+
+{% block content %}
+
+<div class="welcome-section">
+    <div>
+        <h1>IP Reputation Checker</h1>
+        <p>Investigate public IP addresses using threat intelligence.</p>
+    </div>
+</div>
+
+<div class="panel">
+    <h3>Check an IP Address</h3>
+    <p class="section-description">Enter a valid IPv4 or IPv6 address.</p>
+
+    <form id="ipLookupForm">
+        <div class="form-row">
+            <input type="text" id="ipAddress"
+                   placeholder="Example: 8.8.8.8" required>
+            <button type="submit" class="primary-btn">Check IP</button>
+        </div>
+    </form>
+
+    <p id="ipLookupStatus" class="empty"></p>
+</div>
+
+<div class="dashboard-grid">
+    <div class="stat-card"><p>IP Address</p><h2 id="checkedIP">--</h2></div>
+    <div class="stat-card"><p>Risk Level</p><h2 id="ipRisk">Unknown</h2></div>
+    <div class="stat-card"><p>Threat Reports</p><h2 id="ipReports">--</h2></div>
+    <div class="stat-card"><p>Data Source</p><h2 id="ipSource">--</h2></div>
+</div>
+
+<div class="panel">
+    <h3>Reputation Details</h3>
+    <div id="ipDetails" class="empty">
+        Enter an IP address to view reputation information.
+    </div>
+</div>
+
+<div class="panel">
+    <h3>AI IP Analysis</h3>
+    <div id="ipAIAdvice" class="empty">
+        Complete an IP lookup to receive additional guidance.
+    </div>
+    <button class="primary-btn" id="ipAskAI" disabled>
+        Ask AI to Explain
+    </button>
+</div>
+
+<div class="panel">
+    <h3>Previous IP Lookups</h3>
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>IP Address</th>
+                    <th>Risk</th>
+                    <th>Source</th>
+                    <th>Checked At</th>
+                </tr>
+            </thead>
+            <tbody id="ipHistory">
+                <tr><td colspan="4">No lookup history available.</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/ip_reputation.js') }}"></script>
+{% endblock %}

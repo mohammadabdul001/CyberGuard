@@ -1,0 +1,212 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dashboard | CyberGuard{% endblock %}
+{% block page_heading %}Security Dashboard{% endblock %}
+
+{% block content %}
+
+<!-- WELCOME -->
+<div class="welcome-section">
+    <div>
+        <h1>Welcome to CyberGuard 👋</h1>
+        <p>Monitor your system security and identify potential threats.</p>
+    </div>
+
+    <button class="primary-btn" id="scanButton" onclick="startScan()">
+        🔍 Start Security Scan
+    </button>
+</div>
+
+<div id="scanStatus" class="scan-status">
+    Ready to scan your system.
+</div>
+
+<!-- SECURITY CARDS -->
+<div class="dashboard-grid">
+
+    <div class="stat-card">
+        <div class="stat-icon blue">🛡️</div>
+        <p>Firewall Status</p>
+        <h2 id="firewallStatus">--</h2>
+        <small>Firewall protection</small>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon red">🚨</div>
+        <p>Security Alerts</p>
+        <h2 id="totalAlerts">--</h2>
+        <small>Detected alerts</small>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon orange">🌐</div>
+        <p>Network Connections</p>
+        <h2 id="totalConnections">--</h2>
+        <small>Current connections</small>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon green">💻</div>
+        <p>Running Processes</p>
+        <h2 id="totalProcesses">--</h2>
+        <small>Active processes</small>
+    </div>
+
+</div>
+
+<!-- SYSTEM MONITORING -->
+<div class="content-grid">
+
+    <div class="panel">
+        <div class="panel-heading">
+            <h3>📊 System Performance</h3>
+            <span>Current usage</span>
+        </div>
+
+        <div class="resource">
+            <div class="resource-heading">
+                <span>CPU Usage</span>
+                <strong id="cpuUsage">--</strong>
+            </div>
+            <div class="progress">
+                <div id="cpuBar" class="progress-fill blue-fill"
+                     style="width:0%"></div>
+            </div>
+        </div>
+
+        <div class="resource">
+            <div class="resource-heading">
+                <span>Memory Usage</span>
+                <strong id="memoryUsage">--</strong>
+            </div>
+            <div class="progress">
+                <div id="memoryBar" class="progress-fill green-fill"
+                     style="width:0%"></div>
+            </div>
+        </div>
+
+        <div class="resource">
+            <div class="resource-heading">
+                <span>Disk Usage</span>
+                <strong id="diskUsage">--</strong>
+            </div>
+            <div class="progress">
+                <div id="diskBar" class="progress-fill orange-fill"
+                     style="width:0%"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="panel">
+        <div class="panel-heading">
+            <h3>🧱 Firewall Overview</h3>
+        </div>
+
+        <div class="firewall-info">
+            <div class="firewall-icon">🛡️</div>
+            <h2 id="firewallOverview">Not scanned</h2>
+            <p id="firewallDetails">
+                Run a security scan to inspect your firewall.
+            </p>
+        </div>
+    </div>
+
+</div>
+
+<!-- NETWORK TRAFFIC -->
+<div class="panel">
+    <div class="panel-heading">
+        <h3>🌐 Network Traffic</h3>
+        <span>Traffic statistics</span>
+    </div>
+
+    <div class="network-stats">
+        <div>
+            <small>⬇ Download</small>
+            <h2 id="downloadSpeed">--</h2>
+        </div>
+
+        <div>
+            <small>⬆ Upload</small>
+            <h2 id="uploadSpeed">--</h2>
+        </div>
+    </div>
+
+    <div class="network-chart-wrap">
+    <canvas id="networkChart"></canvas>
+</div>
+</div>
+
+<!-- RECENT ALERTS -->
+<div class="panel">
+    <div class="panel-heading">
+        <h3>🚨 Recent Security Alerts</h3>
+        <a href="{{ url_for('alerts') }}">View all →</a>
+    </div>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Alert</th>
+                    <th>Category</th>
+                    <th>Severity</th>
+                    <th>Time</th>
+                </tr>
+            </thead>
+
+            <tbody id="recentAlerts">
+                <tr>
+                    <td colspan="4">No alert information available.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- AI ASSISTANT -->
+<div class="ai-banner">
+    <div>
+        <h2>🤖 AI Security Assistant</h2>
+        <p>
+            Have a security problem? Ask AI to explain alerts
+            and guide you through possible solutions.
+        </p>
+    </div>
+
+    <a href="{{ url_for('ai_assistant') }}" class="ai-button">
+        Open AI Assistant →
+    </a>
+</div>
+
+<!-- SYSTEM INFORMATION -->
+<div class="panel">
+    <div class="panel-heading">
+        <h3>🖥️ System Information</h3>
+    </div>
+
+    <div class="system-info-grid">
+        <div>
+            <small>Hostname</small>
+            <strong id="hostname">--</strong>
+        </div>
+
+        <div>
+            <small>Operating System</small>
+            <strong id="operatingSystem">--</strong>
+        </div>
+
+        <div>
+            <small>Last Scan</small>
+            <strong id="lastScan">Not scanned</strong>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+
+
+{% endblock %}

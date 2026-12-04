@@ -1,0 +1,76 @@
+
+{% extends "base.html" %}
+
+{% block title %}Vulnerability Scanner{% endblock %}
+{% block page_heading %}Vulnerability Scanner{% endblock %}
+
+{% block content %}
+
+<div class="welcome-section">
+    <div>
+        <h1>Vulnerability Scanner</h1>
+        <p>Check Python dependencies and source code for security issues.</p>
+    </div>
+    <button class="primary-btn" id="startVulnerabilityScan">
+        Start Vulnerability Scan
+    </button>
+</div>
+
+<div class="dashboard-grid">
+    <div class="stat-card"><p>Total Findings</p><h2 id="vulnTotal">0</h2></div>
+    <div class="stat-card"><p>Critical</p><h2 class="red" id="vulnCritical">0</h2></div>
+    <div class="stat-card"><p>High</p><h2 class="orange" id="vulnHigh">0</h2></div>
+    <div class="stat-card"><p>Packages Checked</p><h2 id="packagesChecked">0</h2></div>
+</div>
+
+<div class="panel">
+    <h3>Available Security Scans</h3>
+    <div class="grid-2">
+        <div class="info-box">
+            <h3>📦 Dependency Audit</h3>
+            <p>Find known vulnerabilities in Python packages.</p>
+            <button class="primary-btn" id="runPipAudit">Run pip-audit</button>
+        </div>
+        <div class="info-box">
+            <h3>🐍 Source Code Scan</h3>
+            <p>Identify common Python security issues.</p>
+            <button class="primary-btn" id="runBandit">Run Bandit</button>
+        </div>
+    </div>
+</div>
+
+<div class="panel">
+    <h3>Vulnerability Results</h3>
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Package / File</th>
+                    <th>Issue</th>
+                    <th>Current Version</th>
+                    <th>Severity</th>
+                    <th>Recommendation</th>
+                </tr>
+            </thead>
+            <tbody id="vulnerabilityTable">
+                <tr><td colspan="5">No scan results available.</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="panel">
+    <h3>AI Remediation Guidance</h3>
+    <div id="vulnerabilityAdvice" class="empty">
+        Select a vulnerability to receive troubleshooting guidance.
+    </div>
+    <button class="primary-btn" id="vulnerabilityAskAI" disabled>
+        Ask AI to Explain Fix
+    </button>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/vulnerabilities.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,70 @@
+
+{% extends "base.html" %}
+
+{% block title %}Security Alerts{% endblock %}
+{% block page_heading %}Security Alerts{% endblock %}
+
+{% block content %}
+
+<div class="welcome-section">
+    <div>
+        <h1>Security Alerts</h1>
+        <p>Review and manage detected security events.</p>
+    </div>
+    <button class="primary-btn" id="refreshAlerts">Refresh Alerts</button>
+</div>
+
+<div class="dashboard-grid">
+    <div class="stat-card"><p>Total Alerts</p><h2 id="alertTotal">0</h2></div>
+    <div class="stat-card"><p>Critical</p><h2 class="red" id="alertCritical">0</h2></div>
+    <div class="stat-card"><p>Unresolved</p><h2 class="orange" id="alertUnresolved">0</h2></div>
+    <div class="stat-card"><p>Resolved</p><h2 class="green" id="alertResolved">0</h2></div>
+</div>
+
+<div class="panel">
+    <div class="panel-heading">
+        <h3>Alert History</h3>
+        <select id="alertSeverity">
+            <option value="all">All Severity</option>
+            <option value="Critical">Critical</option>
+            <option value="High">High</option>
+            <option value="Medium">Medium</option>
+            <option value="Low">Low</option>
+        </select>
+    </div>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Alert ID</th>
+                    <th>Description</th>
+                    <th>Category</th>
+                    <th>Severity</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="alertTable">
+                <tr><td colspan="7">No alerts available.</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="panel">
+    <h3>Alert Details</h3>
+    <div id="alertDetails" class="empty">
+        Select an alert to view its information.
+    </div>
+    <button class="primary-btn" id="alertAskAI" disabled>
+        Ask AI for Explanation
+    </button>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/alerts.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,96 @@
+
+{% extends "base.html" %}
+
+{% block title %}Network Monitoring{% endblock %}
+{% block page_heading %}Network Monitoring{% endblock %}
+
+{% block content %}
+
+<div class="welcome-section">
+    <div>
+        <h1>Network Monitoring</h1>
+        <p>Monitor local network interfaces and active connections.</p>
+    </div>
+    <button class="primary-btn" id="refreshNetwork">Refresh Network</button>
+</div>
+
+<div class="dashboard-grid">
+    <div class="stat-card">
+        <p>Active Connections</p>
+        <h2 id="activeConnections">0</h2>
+    </div>
+    <div class="stat-card">
+        <p>Download Speed</p>
+        <h2 id="downloadSpeed">--</h2>
+    </div>
+    <div class="stat-card">
+        <p>Upload Speed</p>
+        <h2 id="uploadSpeed">--</h2>
+    </div>
+    <div class="stat-card">
+        <p>Listening Ports</p>
+        <h2 id="networkPorts">0</h2>
+    </div>
+</div>
+
+<div class="panel">
+    <h3>Network Traffic History</h3>
+    <p class="section-description">Interface-level traffic statistics.</p>
+    <div style="height: 180px; width: 100%;">
+    <canvas id="networkTrafficChart"></canvas>
+</div>
+</div>
+
+<div class="panel">
+    <div class="panel-heading">
+        <h3>Active Network Connections</h3>
+        <select id="protocolFilter">
+            <option value="all">All Protocols</option>
+            <option value="TCP">TCP</option>
+            <option value="UDP">UDP</option>
+        </select>
+    </div>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Protocol</th>
+                    <th>Local Address</th>
+                    <th>Remote Address</th>
+                    <th>State</th>
+                    <th>Process</th>
+                    <th>PID</th>
+                </tr>
+            </thead>
+            <tbody id="networkTable">
+                <tr><td colspan="6">No connection data available.</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="panel">
+    <h3>Network Interfaces</h3>
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Interface</th>
+                    <th>IP Address</th>
+                    <th>Status</th>
+                    <th>Speed</th>
+                </tr>
+            </thead>
+            <tbody id="interfaceTable">
+                <tr><td colspan="4">No interface information available.</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/network.js') }}"></script>
+{% endblock %}

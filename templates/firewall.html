@@ -1,0 +1,82 @@
+
+{% extends "base.html" %}
+
+{% block title %}Firewall Monitor{% endblock %}
+{% block page_heading %}Firewall Monitor{% endblock %}
+
+{% block content %}
+
+<div class="welcome-section">
+    <div>
+        <h1>Firewall Monitor</h1>
+        <p>Inspect firewall protection and available firewall rules.</p>
+    </div>
+    <button class="primary-btn" id="checkFirewall">Check Firewall</button>
+</div>
+
+<div class="dashboard-grid">
+    <div class="stat-card"><p>Firewall Status</p><h2 id="firewallState">Unknown</h2></div>
+    <div class="stat-card"><p>Active Profiles</p><h2 id="activeProfiles">--</h2></div>
+    <div class="stat-card"><p>Firewall Rules</p><h2 id="firewallRules">--</h2></div>
+    <div class="stat-card"><p>Listening Ports</p><h2 id="firewallPorts">--</h2></div>
+</div>
+
+<div class="panel">
+    <h3>Firewall Protection Details</h3>
+    <div class="grid-2">
+        <div class="info-box">
+            <p>Firewall Service</p>
+            <h3 id="firewallService">Not checked</h3>
+        </div>
+        <div class="info-box">
+            <p>Operating System</p>
+            <h3 id="firewallOS">--</h3>
+        </div>
+    </div>
+    <p id="firewallMessage" class="empty">Run a firewall check to view details.</p>
+</div>
+
+<div class="panel">
+    <h3>Firewall Profiles</h3>
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Profile</th>
+                    <th>Status</th>
+                    <th>Default Inbound</th>
+                    <th>Default Outbound</th>
+                </tr>
+            </thead>
+            <tbody id="firewallProfileTable">
+                <tr><td colspan="4">No profile information available.</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="panel">
+    <h3>Firewall Rules</h3>
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Rule Name</th>
+                    <th>Direction</th>
+                    <th>Action</th>
+                    <th>Protocol</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody id="firewallRuleTable">
+                <tr><td colspan="5">No rule information available.</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/firewall.js') }}"></script>
+{% endblock %}
