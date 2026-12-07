@@ -15,18 +15,16 @@ Features
  
 Technology                   	Purpose
 ---------------------------------------------------
- Python	            |    Backend programming
- Flask	            |    Web application framework
- MySQL	            |    Database
- HTML	              |    Page structure
- CSS	              |    Styling and layout
- JavaScript	        |    Client-side interactivity
- VirusTotal         |    API	IP reputation checks
- Windows Security   |    Windows security event monitoring
-   Event Log       
-   
- Windows Firewall	  |    Firewall status monitoring
- psutil	            |    System and process information
+ Python	            -    Backend programming |
+ Flask	            -   Web application framework |
+ MySQL	            -    Database |
+ HTML	             -    Page structure |
+ CSS	              -    Styling and layout |
+ JavaScript	       -    Client-side interactivity |
+ VirusTotal         -    API	IP reputation checks|
+ Windows Security Event Log  -    Windows security event monitoring |
+ Windows Firewall	  -    Firewall status monitoring|
+ psutil	            -    System and process information
 
 
 Project Structure
